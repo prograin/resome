@@ -2,11 +2,11 @@
   "title": "Welcome",
   "lead": "Need custom software for your business or want to learn programming? From designing and building software projects to private and semi-private training, I am here to help.",
   "introTitle": "Learn and build with Ahmadreza Rezaei",
-  "intro": "I am Ahmadreza Rezaei, based in Arak, Markazi Province, Iran. I teach programming and develop websites, backend systems and automation.",
-  "introClasses": "Private classes are available in person in Arak or online; semi-private courses are held online.",
+  "intro": "I am Ahmadreza Rezaei, a programming instructor and software developer. I develop websites, backend systems and automation.",
+  "introClasses": "Private classes are available in person or online; semi-private courses are held online.",
   "introEnd": "Explore the classes, compare development services or get in touch to discuss what you need.",
   "introLinks": {
-    "academy": "Programming classes in Arak",
+    "academy": "Programming classes",
     "order": "Project services and packages",
     "contact": "Contact the instructor and developer"
   },

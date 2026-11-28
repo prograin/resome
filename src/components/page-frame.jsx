@@ -44,7 +44,7 @@ export function PageFrame({ page, children }) {
           {children}
         </section>
       </main>
-      {!route.private && (students ? <StudentFooter /> : <Footer />)}
+      {!route.private && (students ? <StudentFooter /> : <Footer page={page} />)}
     </>
   );
 }

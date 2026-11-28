@@ -25,8 +25,12 @@ export function Projects({ locale, dir }) {
             rel="noopener noreferrer"
             aria-label={`${project.name[locale]} — ${visit}`}
           >
-            <span className="project-showcase__logo" aria-hidden="true">
+            <span
+              className={`project-showcase__logo${project.roundLogo ? " project-showcase__logo--round" : ""}`}
+              aria-hidden="true"
+            >
               <Image
+                className="project-showcase__logo-image"
                 unoptimized
                 src={assetUrl(project.logo)}
                 alt=""

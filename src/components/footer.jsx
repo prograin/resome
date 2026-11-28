@@ -7,9 +7,10 @@ import { contact, location } from "../config/site";
 import { Icon } from "./icon";
 import { usePreferences } from "./preferences";
 
-export function Footer() {
+export function Footer({ page }) {
   const { locale, dir } = usePreferences();
   const copy = locale === "fa" ? fa : en;
+  const academy = page === "academy" || page === "academy-consultation";
   const channels = [
     ["telegram", `https://t.me/${contact.telegram}`, copy.telegram, true],
     ["phone", `tel:${contact.phone}`, copy.phone],
@@ -22,10 +23,12 @@ export function Footer() {
         <section className="site-footer__brand">
           <h2>{copy.title}</h2>
           <p>{copy.lead}</p>
-          <span className="site-footer__location">
-            <Icon name="map-pin" className="h-4 w-4" />
-            <bdi dir={dir}>{location.label[locale]}</bdi>
-          </span>
+          {academy && (
+            <span className="site-footer__location">
+              <Icon name="map-pin" className="h-4 w-4" />
+              <bdi dir={dir}>{location.label[locale]}</bdi>
+            </span>
+          )}
         </section>
         <nav className="site-footer__group" aria-label={copy.pagesTitle}>
           <h3>{copy.pagesTitle}</h3>

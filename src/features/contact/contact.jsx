@@ -1,6 +1,6 @@
 "use client";
 
-import { contact, location } from "../../config/site";
+import { contact } from "../../config/site";
 import { Button } from "../../components/ui/button";
 import { Icon } from "../../components/icon";
 import { usePreferences } from "../../components/preferences";
@@ -19,10 +19,6 @@ export function Contact() {
     <div className="contact-page" dir={dir}>
       <section className="contact-shell contact-shell--centered">
         <div className="contact-hero">
-          <p className="contact-location">
-            <Icon name="map-pin" className="h-4 w-4" />
-            <bdi dir={dir}>{location.label[locale]}</bdi>
-          </p>
           <h1 className={locale === "fa" ? "tracking-normal" : "tracking-tight"}>{text.title}</h1>
           <p>{text.lead}</p>
         </div>
