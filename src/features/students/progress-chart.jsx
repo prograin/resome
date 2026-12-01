@@ -30,7 +30,9 @@ export function ProgressChart({ progress, copy, locale }) {
   return (
     <div className="student-chart-layout">
       <ProgressMetrics progress={progress ?? {}} copy={copy} locale={locale} />
-      <div className="student-chart">
+      <div
+        className={`student-chart${progress?.rankingsVisible === false ? " student-chart--without-rankings" : ""}`}
+      >
         <div className="student-progress__card student-chart__graph">
           <h2>{copy.chart}</h2>
           <div className="student-chart__controls">
@@ -79,7 +81,9 @@ export function ProgressChart({ progress, copy, locale }) {
             </div>
           )}
         </div>
-        <WeeklyLeaderboard weekly={progress?.weekly} locale={locale} />
+        {progress?.rankingsVisible !== false && (
+          <WeeklyLeaderboard weekly={progress?.weekly} locale={locale} />
+        )}
       </div>
     </div>
   );

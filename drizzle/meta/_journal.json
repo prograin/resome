@@ -120,6 +120,13 @@
       "when": 1795544384753,
       "tag": "0016_student_inactivity",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796147519329,
+      "tag": "0017_academy_ranking_visibility",
+      "breakpoints": true
     }
   ]
 }

@@ -10,6 +10,10 @@
   min-width: 0;
 }
 
+.student-chart.student-chart--without-rankings {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .student-chart__empty {
   display: grid;
   place-items: center;

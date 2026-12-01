@@ -36,40 +36,42 @@ export function ProgressMetrics({ progress, copy, locale }) {
   const numbers = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
   return (
     <div className="student-chart__metrics">
-      {metrics.map(({ label, value, previous, kind }) => {
-        const change = weeklyChange(value, previous, kind, locale);
-        return (
-          <div
-            key={label}
-            className="student-progress__card student-chart__average"
-            data-weekly-trend={change.tone}
-            style={
-              kind === "average" && value != null
-                ? {
-                    "--student-average-color": `var(--academy-score-${Math.max(1, Math.min(5, Math.round(Number(value))))})`,
-                  }
-                : undefined
-            }
-          >
-            <WeeklyChange change={change} iconOnly className="student-chart__trend" />
-            <p>
-              {label}{" "}
-              {label === copy.rank && !progress.score?.overallEligible && (
-                <small>
-                  {". "}
-                  {locale === "fa"
-                    ? "ویژهٔ امتیازهای دوره‌های متوسط و سخت"
-                    : "Intermediate and advanced course scores only"}
-                </small>
-              )}
-            </p>
-            <bdi className="student-chart__average-value">
-              {value == null ? "—" : numbers.format(Number(value))}
-            </bdi>
-            <WeeklyChange change={change} showIcon={false} />
-          </div>
-        );
-      })}
+      {metrics
+        .filter(({ kind }) => progress.rankingsVisible !== false || kind !== "rank")
+        .map(({ label, value, previous, kind }) => {
+          const change = weeklyChange(value, previous, kind, locale);
+          return (
+            <div
+              key={label}
+              className="student-progress__card student-chart__average"
+              data-weekly-trend={change.tone}
+              style={
+                kind === "average" && value != null
+                  ? {
+                      "--student-average-color": `var(--academy-score-${Math.max(1, Math.min(5, Math.round(Number(value))))})`,
+                    }
+                  : undefined
+              }
+            >
+              <WeeklyChange change={change} iconOnly className="student-chart__trend" />
+              <p>
+                {label}{" "}
+                {label === copy.rank && !progress.score?.overallEligible && (
+                  <small>
+                    {". "}
+                    {locale === "fa"
+                      ? "ویژهٔ امتیازهای دوره‌های متوسط و سخت"
+                      : "Intermediate and advanced course scores only"}
+                  </small>
+                )}
+              </p>
+              <bdi className="student-chart__average-value">
+                {value == null ? "—" : numbers.format(Number(value))}
+              </bdi>
+              <WeeklyChange change={change} showIcon={false} />
+            </div>
+          );
+        })}
     </div>
   );
 }

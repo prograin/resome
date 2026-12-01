@@ -54,6 +54,7 @@
     "db:migrate": "npm run auth:migrate",
     "db:generate": "node --env-file-if-exists=.env node_modules/drizzle-kit/bin.cjs generate",
     "test:scoring": "node scripts/check-student-scoring.mjs",
+    "test:rankings:visibility": "node scripts/check-ranking-visibility.mjs",
     "test:student:inactivity": "node scripts/check-student-inactivity.mjs",
     "test:student:inactivity:ui": "node scripts/check-inactivity-ui.mjs",
     "test:weekly": "node scripts/check-student-weekly.mjs",

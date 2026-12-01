@@ -11,6 +11,8 @@ import { readManagedStudent } from "../../../../lib/db/managed-student";
 import { adminUsername, isStudentAdmin } from "../../../../lib/student-progress";
 import { readDashboardProgress } from "../../../../lib/student-dashboard-data";
 import { canRecordStudentScores } from "../../../../lib/student-account";
+import { readRankingsVisible } from "../../../../lib/db/academy-settings";
+import { hideStudentRankings } from "../../../../lib/ranking-visibility";
 
 export async function DashboardPage({ searchParams, view = "overview" }) {
   const rawParams = (await searchParams) ?? {};
@@ -36,7 +38,9 @@ export async function DashboardPage({ searchParams, view = "overview" }) {
   const definitions =
     admin && view === "overview" ? await listCourseDefinitions(getStudentRuntime().db) : [];
   const studentId = studentView ? selected?.id : user.id;
-  const progress = await readDashboardProgress(studentId, view, statisticsVisible);
+  const rankingsVisible = admin || (await readRankingsVisible(getStudentRuntime().db));
+  const rawProgress = await readDashboardProgress(studentId, view, statisticsVisible);
+  const progress = rankingsVisible ? rawProgress : hideStudentRankings(rawProgress);
   const page = {
     overview: "academy-dashboard",
     chart: "academy-chart",

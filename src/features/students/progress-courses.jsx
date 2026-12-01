@@ -50,12 +50,14 @@ function CourseCard({ course, labels, copy, numbers, studentId, statisticsVisibl
               <bdi>{course.average == null ? "—" : numbers.format(Number(course.average))}</bdi>
             </strong>
           </p>
-          <p>
-            {labels.yourRank}:{" "}
-            <strong>
-              <bdi>{course.rank ? numbers.format(BigInt(course.rank)) : "—"}</bdi>
-            </strong>
-          </p>
+          {course.rankingsVisible !== false && (
+            <p>
+              {labels.yourRank}:{" "}
+              <strong>
+                <bdi>{course.rank ? numbers.format(BigInt(course.rank)) : "—"}</bdi>
+              </strong>
+            </p>
+          )}
         </>
       )}
       <div className="student-course__links">
